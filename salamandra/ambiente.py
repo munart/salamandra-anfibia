@@ -1,7 +1,6 @@
 import math
 import numpy as np
 
-DELTA_DEMO_DEG = 3.4
 WORLD = "worlds/esperimenti.wbt"
 
 
@@ -22,10 +21,7 @@ def make_env(*, demo=False):
                     slope_deg=float(self.slope),
                 )
                 if demo:
-                    yaw = request["start_yaw_correction_rad"] + math.radians(
-                        DELTA_DEMO_DEG
-                    )
-                    request["start_yaw_correction_rad"] = yaw
+                    yaw = request["start_yaw_correction_rad"]
                     reply = super()._send_request(request, *args, **kwargs)
                     if not math.isclose(
                         reply["info"]["initial_yaw_correction_rad"], yaw, abs_tol=1e-6

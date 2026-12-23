@@ -1,0 +1,11 @@
+replica,metodo,successo,yaw0_deg,durata_s,ingresso_cm,nuoto_cm,media_ass_com_cm,picco_nodo_cm,primo_intervento_s,motivo
+1,soglia8cm,1,89.931,59.736,18.82,20.5,15.67,48.76,23.0,Arresto preventivo prima della parete (Y=5.200 m)
+1,continuo,1,89.931,59.292,-1.43,3.83,3.31,20.29,1.6,Arresto preventivo prima della parete (Y=5.201 m)
+2,continuo,1,89.931,59.44,-1.23,2.11,4.24,25.94,1.6,Arresto preventivo prima della parete (Y=5.201 m)
+2,soglia8cm,1,89.931,59.772,22.45,20.62,15.57,46.78,23.0,Arresto preventivo prima della parete (Y=5.201 m)
+3,soglia8cm,0,89.931,45.26,21.28,22.66,10.12,50.02,23.0,Deviazione laterale eccessiva
+3,continuo,1,89.931,58.852,7.75,10.12,5.54,24.68,1.6,Arresto preventivo prima della parete (Y=5.201 m)
+4,continuo,1,89.931,59.54,4.23,3.08,4.99,28.66,1.6,Arresto preventivo prima della parete (Y=5.200 m)
+4,soglia8cm,1,89.931,59.776,5.14,5.88,5.31,20.87,,Arresto preventivo prima della parete (Y=5.201 m)
+5,soglia8cm,1,89.931,59.184,7.36,8.91,5.68,21.58,32.8,Arresto preventivo prima della parete (Y=5.200 m)
+5,continuo,1,89.931,58.908,-16.91,-14.74,11.59,42.08,1.6,Arresto preventivo prima della parete (Y=5.201 m)

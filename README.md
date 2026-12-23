@@ -4,9 +4,9 @@ Una salamandra robotica percorre un tratto di sabbia, scende lungo una rampa ed 
 
 Il **Central Pattern Generator (CPG)** genera il ritmo della locomozione. Una politica **Proximal Policy Optimization (PPO)** osserva il robot e corregge frequenza, ampiezza del tronco, sterzo e ampiezza delle zampe. Il modello addestrato è incluso. La demo usa la CPU.
 
-### Demo v1.2
+### Demo v1.3
 
-La demo include una correzione iniziale di +3,4° e un aiuto allo sterzo basato sullo scarto laterale del centro di massa. L'aiuto termina al passaggio al nuoto. Le [cinque prove della demo](docs/esperimenti.md) sono documentate separatamente dalla validazione V17.3. Per ripetere la demo usa direttamente `demo.cmd`. Gli script esterni delle prove precedenti applicherebbero due volte la correzione iniziale.
+Il robot parte con la stessa direzione nominale di 90° usata negli esperimenti. Dopo otto campioni, un regolatore proporzionale filtrato corregge il comando di sterzo di PPO4 in base allo scarto laterale del centro di massa. L’intervento termina al passaggio al nuoto. I pesi PPO4 sono invariati. Il [confronto dei due regolatori](docs/esperimenti.md#demo-v13) riguarda la demo ed è distinto dalla validazione V17.3.
 
 ## Avvio rapido su Windows
 

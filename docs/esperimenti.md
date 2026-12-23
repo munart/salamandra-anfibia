@@ -63,9 +63,24 @@ Si parte da PPO3 a 28.672 passi. Il trasferimento dei pesi viene verificato su 1
 
 La funzione di ricompensa include avanzamento, scarto e velocità laterali, inclinazione, variazione delle prime tre azioni ed esito della transizione e dell'episodio. Per i coefficienti vedi [env_v95.py](../salamandra/env_v95.py).
 
-## Demo v1.2 · verifica del 23 dicembre 2026
+## Demo v1.3
 
-La demo applica una correzione iniziale di +3,4° rispetto alla posa di riferimento. Nelle cinque prove la direzione misurata era di 93,33°. La correzione aggiuntiva dello sterzo considera la media con segno dello scarto laterale del centro di massa su otto azioni (1,6 s nominali). Si attiva a 8 cm in valore assoluto, si disattiva a 4 cm e filtra il contributo con coefficiente 0,30. La correzione è limitata a ±0,22 sul terzo comando normalizzato. Quando il blend del tronco e il ripiegamento di entrambi i gruppi di arti raggiungono il 95%, il contributo aggiuntivo viene azzerato per il resto dell'episodio.
+Il riferimento è l’asse +Y. Il reset conserva l’allineamento di base di V17 e rimuove i 3,4° aggiuntivi della v1.2. Lo scarto laterale è misurato rispetto al centro di massa alla partenza. Ogni 0,20 s, a partire da 1,60 s, si calcola la media con segno degli ultimi otto scarti in metri. Il contributo obiettivo è −2 volte la media, limitato a ±0,22. Il regolatore applica il 30% della differenza fra obiettivo e contributo precedente. Il risultato si somma alla terza azione PPO4 per il passo successivo, con saturazione a ±1. Quando il tronco e i due gruppi di arti raggiungono tutti il 95% della transizione, il contributo si azzera definitivamente. Il controller acquatico di base resta attivo.
+
+### Confronto del 23 dicembre 2026
+
+Nelle [dieci prove preliminari](confronto90.csv) in Webots a 7,9985° di discesa, entrambi i metodi partivano da 89,931°. Il test alternava l’ordine dei metodi tra repliche. Il riferimento a soglia usava la logica della v1.2 senza i 3,4° aggiuntivi. I dati sono stati raccolti con lo script di confronto prima dell’integrazione.
+
+| Regolatore | Successi | Scarto assoluto medio del centro di massa a inizio transizione | Massimo scarto del nodo principale |
+|---|---:|---:|---:|
+| Soglia di 8 cm | 4/5 | 15,01 cm | 50,02 cm |
+| Continuo | 5/5 | 6,31 cm | 42,08 cm |
+
+L’inizio della transizione coincide con il primo campione al 5% o più del blend del tronco. La soglia di arresto laterale di 50 cm riguarda il nodo principale. Il margine minimo del regolatore continuo è stato 7,92 cm. Cinque repliche in un solo scenario non stabiliscono l’affidabilità generale o la superiorità rispetto alla demo v1.2 completa. I risultati riguardano il sistema integrato CPG, PPO4 e feedback.
+
+## Archivio v1.2 · verifica del 23 dicembre 2026
+
+La demo v1.2 applicava una correzione iniziale di +3,4° rispetto alla posa di riferimento. Nelle cinque prove la direzione misurata era di 93,33°. La correzione aggiuntiva dello sterzo considera la media con segno dello scarto laterale del centro di massa su otto azioni (1,6 s nominali). Si attiva a 8 cm in valore assoluto, si disattiva a 4 cm e filtra il contributo con coefficiente 0,30. La correzione è limitata a ±0,22 sul terzo comando normalizzato. Quando il blend del tronco e il ripiegamento di entrambi i gruppi di arti raggiungono il 95%, il contributo aggiuntivo viene azzerato per il resto dell'episodio.
 
 Nel CSV della demo, `sterzo_ppo` è il comando proposto dalla rete, `delta_sterzo` la modifica applicata e `sterzo_norm` il comando inviato. Il limite di 50 cm riguarda lo scarto assoluto del nodo principale dalla sua posizione iniziale. Il picco del centro di massa si riferisce ai campioni registrati ogni 0,2 s.
 

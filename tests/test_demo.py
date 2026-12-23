@@ -1,7 +1,6 @@
 """Verifica il client reale con risposte sintetiche, senza avviare Webots."""
 
 import csv
-import math
 import json
 import socket
 import tempfile
@@ -49,9 +48,8 @@ class TestProgetto(unittest.TestCase):
                     ricevuti.append(r)
                     info = dict(
                         v170=True,
-                        initial_yaw_correction_rad=-0.07749254408007468
-                        + math.radians(3.4),
-                        initial_forward_heading_yaw_deg=93.33,
+                        initial_yaw_correction_rad=-0.07749254408007468,
+                        initial_forward_heading_yaw_deg=89.931,
                         lateral_offset_m=0.0,
                         max_lateral_offset_m=0.0,
                         copia_iniziale="iniziale_ppo",
@@ -102,7 +100,7 @@ class TestProgetto(unittest.TestCase):
         self.assertTrue(ricevuti[0]["v170"])
         self.assertAlmostEqual(
             ricevuti[0]["start_yaw_correction_rad"],
-            -0.07749254408007468 + math.radians(3.4),
+            -0.07749254408007468,
         )
         for r in ricevuti[1:]:
             self.assertEqual(len(r["action"]), 4)
@@ -115,8 +113,15 @@ class TestProgetto(unittest.TestCase):
             c = Correzione()
             for _ in range(7):
                 self.assertEqual(c.aggiorna(sign * 0.13, 0, 0, 0), 0)
-            self.assertAlmostEqual(c.aggiorna(sign * 0.13, 0, 0, 0), -sign * 0.054)
+            self.assertAlmostEqual(c.aggiorna(sign * 0.13, 0, 0, 0), -sign * 0.066)
             for _ in range(20):
                 self.assertLessEqual(abs(c.aggiorna(sign * 0.25, 0.8, 1, 0.5)), 0.22)
             self.assertEqual(c.aggiorna(0.2, 0.95, 1, 1), 0)
             self.assertEqual(c.aggiorna(0.2, 0.8, 0.9, 0.9), 0)
+
+    def test_sotto_soglia_precedente(self):
+        from demo import Correzione
+        c = Correzione()
+        for _ in range(8):
+            c.aggiorna(0.02, 0, 0, 0)
+        self.assertAlmostEqual(c.u, -0.012)

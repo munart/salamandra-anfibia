@@ -2,7 +2,6 @@
 
 import argparse
 from collections import deque
-from salamandra.ambiente import DELTA_DEMO_DEG
 import csv
 from datetime import datetime
 import math
@@ -77,28 +76,17 @@ class Correzione:
     def __init__(self):
         self.storia = deque(maxlen=8)
         self.u = 0.0
-        self.attiva = False
         self.nuoto = False
 
     def aggiorna(self, c, blend, ant, post):
         self.storia.append(float(c))
-        media = sum(self.storia) / len(self.storia)
         if min(blend, ant, post) >= 0.95:
             self.nuoto = True
         if self.nuoto:
             self.u = 0.0
-            return self.u
-        # Isteresi per evitare commutazioni ripetute vicino alla soglia.
-        if len(self.storia) == 8 and abs(media) >= 0.08:
-            self.attiva = True
-        if abs(media) <= 0.04:
-            self.attiva = False
-        target = (
-            -math.copysign(min(0.22, 2.0 * max(0.0, abs(media) - 0.04)), media)
-            if self.attiva
-            else 0.0
-        )
-        self.u += 0.30 * (target - self.u)
+        elif len(self.storia) == 8:
+            target = max(-0.22, min(0.22, -2.0 * sum(self.storia) / 8))
+            self.u += 0.30 * (target - self.u)
         return self.u
 
 
@@ -110,7 +98,7 @@ def esegui(sim, model, cartella, attesa=4):
     primo = None
     t = 0.0
     print(
-        f"Direzione misurata {info['initial_forward_heading_yaw_deg']:.2f} gradi | correzione +{DELTA_DEMO_DEG} gradi"
+        f"Direzione misurata {info['initial_forward_heading_yaw_deg']:.2f} gradi | feedback continuo, orientamento nominale"
     )
     angolo = float(info["angolo_letto"])
     if not math.isclose(angolo, 0.1396, abs_tol=1e-6):
