@@ -1,0 +1,1031 @@
+#VRML_SIM R2027a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2027a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2027a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+
+WorldInfo {
+  info [
+    "Model of the Salamandra Robotica amphibious robot developped at the BIOROB (http://biorob.epfl.ch). This demo exemplifies how Webots automotically generates hydrostatic and hydrodynamic forces."
+    "Authors: Jerome Braure (original work), Yvan Bourquin (this demo) and Luc Guyot (adaptation to the generic Webots fluid dynamics features)"
+    "Biorobotics Laboratory, EPFL, Lausanne"
+    "Ecole Polytechnique Federale de Lausanne (EPFL), Switzerland"
+    ""
+    "Related publication:"
+    "A. Ijspeert, A. Crespi, D. Ryczko, and J.M. Cabelguen. From swimming to walking with a salamander robot driven by a spinal cord model. Science, 315(5817):1416-1420, 2007."
+  ]
+  title "Salamandra Robotica"
+  basicTimeStep 4
+  contactProperties [
+    ContactProperties {
+      material1 "leg"
+      material2 "floor"
+      coulombFriction [
+        5
+      ]
+    }
+    ContactProperties {
+      material1 "body"
+      material2 "floor"
+      coulombFriction [
+        0.2
+      ]
+    }
+  ]
+}
+Viewpoint {
+  orientation -0.23193909232100426 0.29164481760149724 0.9279803649967482 1.3508779696300486
+  position -3.37816977855357 -5.583442993340155 1.2301448543063938
+  follow "Salamander"
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+Robot {
+  translation -3.1630217866477968 -3.114305005565329 0.29974081302068606
+  rotation -0.00538991258048036 -0.012303483448183342 0.9999097824991088 1.648318646077263
+  children [
+    Group {
+    }
+    GPS {
+    }
+    DEF SMALL_SEGMENT Group {
+      children [
+        Shape {
+          appearance DEF SALAMANDER_COLOR PBRAppearance {
+            baseColor 1 0.8 0.3
+            roughness 0.3
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.0561
+            radius 0.019
+          }
+        }
+        Pose {
+          translation -0.038 0 0
+          children [
+            Shape {
+              appearance USE SALAMANDER_COLOR
+              geometry Box {
+                size 0.076 0.038 0.056
+              }
+            }
+          ]
+        }
+      ]
+    }
+    DEF LEFT_EYE DistanceSensor {
+      translation 0 0.02 0.03
+      rotation 0 0 1 0.785205
+      children [
+        DEF EYE_SHAPE Shape {
+          appearance DEF EYE_APPEARANCE PBRAppearance {
+            baseColor 0.2 0.2 0.2
+            roughness 0.2
+            metalness 0
+          }
+          geometry Sphere {
+            radius 0.005
+            subdivision 2
+          }
+        }
+      ]
+      name "ds_left"
+      lookupTable [
+        0 0 0
+        0.7 0.7 0
+      ]
+      numberOfRays 6
+      aperture 0.8
+    }
+    DEF RIGHT_EYE DistanceSensor {
+      translation 0 -0.02 0.03
+      rotation 0 0 1 -0.785795
+      children [
+        USE EYE_SHAPE
+      ]
+      name "ds_right"
+      lookupTable [
+        0 0 0
+        0.7 0.7 0
+      ]
+      numberOfRays 6
+      aperture 0.8
+    }
+    HingeJoint {
+      jointParameters HingeJointParameters {
+        axis 0 0 1
+        anchor -0.108 0 0
+        minStop -0.0001
+        maxStop 0.0001
+      }
+      endPoint DEF SOLID_THORAX Solid {
+        translation -0.108 0 0
+        children [
+          DEF BIG_SEGMENT Group {
+            children [
+              Shape {
+                appearance USE SALAMANDER_COLOR
+                geometry Cylinder {
+                  height 0.0561
+                  radius 0.032
+                }
+              }
+              Pose {
+                translation -0.0235 0 0
+                children [
+                  Shape {
+                    appearance USE SALAMANDER_COLOR
+                    geometry Box {
+                      size 0.047 0.064 0.056
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+          DEF HINGE_JOINT_LEG_1 Hinge2Joint {
+            jointParameters HingeJointParameters {
+              axis 0 -1 0
+              anchor -0.02 0.032 0
+            }
+            jointParameters2 JointParameters {
+              minStop -1.4
+              maxStop 1.4
+            }
+            device [
+              RotationalMotor {
+                name "motor_leg_1"
+                maxVelocity 20
+                maxTorque 100
+              }
+            ]
+            device2 [
+              RotationalMotor {
+                name "motor_fold_1"
+                maxVelocity 3
+                maxTorque 0.5
+              }
+            ]
+            endPoint DEF SOLID_LEG_1 Solid {
+              translation -0.02 0.032 0
+              rotation -0.5773516025189619 0.5773476025217157 0.5773516025189619 -2.094405
+              children [
+                DEF GROUP_FEMUR_1 Group {
+                  children [
+                    DEF TRANSFORM_HIP_1 Pose {
+                      translation -0.004 0 0
+                      rotation 0 1 0 -1.5708
+                      children [
+                        DEF SHAPE_HIP Shape {
+                          appearance DEF LEG_COLOR PBRAppearance {
+                            baseColor 0.2 0.2 0.2
+                            roughness 0.2
+                            metalness 0
+                          }
+                          geometry Cylinder {
+                            height 0.008
+                            radius 0.00975
+                          }
+                        }
+                      ]
+                    }
+                    DEF TRANSFORM_FEMUR_1 Pose {
+                      translation -0.016 0 0
+                      rotation 0 1 0 -1.5708
+                      children [
+                        DEF FEMUR Shape {
+                          appearance USE LEG_COLOR
+                          geometry Capsule {
+                            height 0.016
+                            radius 0.00575
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+                DEF JOINT_TIBIA_1 Solid {
+                  translation -0.024 0 0
+                  rotation 0 0 1 1.0472
+                  children [
+                    DEF GROUP_TIBIA_1 Group {
+                      children [
+                        DEF TRANSFORM_TIBIA_1 Pose {
+                          translation -0.0225 0 0
+                          rotation 0 1 0 1.5708
+                          children [
+                            DEF TIBIA Shape {
+                              appearance USE LEG_COLOR
+                              geometry Capsule {
+                                height 0.042
+                                radius 0.00575
+                              }
+                            }
+                          ]
+                        }
+                        DEF TRANSFORM_FOOT_1 Pose {
+                          translation -0.045 -0.002 -0.0055
+                          rotation 0.7745961212986637 -0.44721407003194 0.44721407003194 -1.823478
+                          children [
+                            DEF FOOT Shape {
+                              appearance USE LEG_COLOR
+                              geometry Cylinder {
+                                height 0.0075
+                                radius 0.013
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                  contactMaterial "leg"
+                  immersionProperties [
+                    DEF IMMERSION_PROP_TIBIA ImmersionProperties {
+                      fluidName "fluid"
+                      dragForceCoefficients 0.15 0.95 0.15
+                    }
+                  ]
+                  boundingObject USE GROUP_TIBIA_1
+                  physics Physics {
+                    density -1
+                    mass 0.0045704
+                    centerOfMass [
+                      0 0.03 0
+                    ]
+                    inertiaMatrix [
+                      1.25007e-06 2.59057e-07 1.32103e-06
+                      -1.64256e-07 2.19008e-08 2.73481e-08
+                    ]
+                  }
+                }
+              ]
+              name "leg 1"
+              contactMaterial "body"
+              immersionProperties [
+                DEF IMMERSION_PROP_FEMUR ImmersionProperties {
+                  fluidName "fluid"
+                  dragForceCoefficients 0.15 0 0.15
+                }
+              ]
+              boundingObject USE GROUP_FEMUR_1
+              physics Physics {
+                density -1
+                mass 0.00242371
+                centerOfMass [
+                  0 0.012 0
+                ]
+                inertiaMatrix [
+                  1.99961e-07 7.57828e-08 1.99961e-07
+                  0 0 1.03066e-13
+                ]
+              }
+            }
+          }
+          DEF HINGE_JOINT_LEG_2 Hinge2Joint {
+            jointParameters HingeJointParameters {
+              axis 0 -1 0
+              anchor -0.02 -0.032 0
+            }
+            jointParameters2 JointParameters {
+              minStop -1.4
+              maxStop 1.4
+            }
+            device [
+              RotationalMotor {
+                name "motor_leg_2"
+                maxVelocity 20
+                maxTorque 100
+              }
+            ]
+            device2 [
+              RotationalMotor {
+                name "motor_fold_2"
+                maxVelocity 3
+                maxTorque 0.5
+              }
+            ]
+            endPoint DEF SOLID_LEG_2 Solid {
+              translation -0.02 -0.032 0
+              rotation 0.5773469358466554 -0.5773549358457664 0.5773489358464331 -2.094391
+              children [
+                DEF GROUP_FEMUR_2 Group {
+                  children [
+                    DEF TRANSFORM_HIP_2 Pose {
+                      translation 0.004 0 0
+                      rotation 0 1 0 1.5708
+                      children [
+                        USE SHAPE_HIP
+                      ]
+                    }
+                    DEF TRANSFORM_FEMUR_2 Pose {
+                      translation 0.016 0 0
+                      rotation 0 1 0 1.5708
+                      children [
+                        DEF FEMUR Shape {
+                          appearance USE LEG_COLOR
+                          geometry Capsule {
+                            height 0.016
+                            radius 0.00575
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+                DEF JOINT_TIBIA_2 Solid {
+                  translation 0.024 0 0
+                  rotation 0 0 1 1.0472
+                  children [
+                    DEF GROUP_TIBIA_2 Group {
+                      children [
+                        DEF TRANSFORM_TIBIA_2 Pose {
+                          translation 0.0225 0 0
+                          rotation 0 1 0 1.5708
+                          children [
+                            DEF TIBIA Shape {
+                              appearance USE LEG_COLOR
+                              geometry Capsule {
+                                height 0.042
+                                radius 0.00575
+                              }
+                            }
+                          ]
+                        }
+                        DEF TRANSFORM_FOOT_2 Pose {
+                          translation 0.045 0.002 0.0055
+                          rotation 0.7745961212986637 -0.44721407003194 0.44721407003194 -1.823478
+                          children [
+                            DEF FOOT Shape {
+                              appearance USE LEG_COLOR
+                              geometry Cylinder {
+                                height 0.0075
+                                radius 0.013
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                  contactMaterial "leg"
+                  immersionProperties [
+                    USE IMMERSION_PROP_TIBIA
+                  ]
+                  boundingObject USE GROUP_TIBIA_2
+                  physics Physics {
+                    density -1
+                    mass 0.0045704
+                    centerOfMass [
+                      0 -0.03 0
+                    ]
+                    inertiaMatrix [
+                      1.25007e-06 2.59057e-07 1.32103e-06
+                      -1.64256e-07 2.19008e-08 2.73481e-08
+                    ]
+                  }
+                }
+              ]
+              name "leg 2"
+              contactMaterial "body"
+              immersionProperties [
+                USE IMMERSION_PROP_FEMUR
+              ]
+              boundingObject USE GROUP_FEMUR_2
+              physics Physics {
+                density -1
+                mass 0.00242371
+                centerOfMass [
+                  0 -0.012 0
+                ]
+                inertiaMatrix [
+                  1.99961e-07 7.57828e-08 1.99961e-07
+                  0 0 -1.03066e-13
+                ]
+              }
+            }
+          }
+          HingeJoint {
+            jointParameters HingeJointParameters {
+              axis 0 0 1
+              anchor -0.066 0 0
+            }
+            device [
+              RotationalMotor {
+                name "motor_1"
+                minPosition -1.13446
+                maxPosition 1.13446
+                maxTorque 100
+              }
+            ]
+            endPoint DEF SEGMENT_1 Solid {
+              translation -0.066 0 0
+              children [
+                USE SMALL_SEGMENT
+                HingeJoint {
+                  jointParameters HingeJointParameters {
+                    axis 0 0 1
+                    anchor -0.095 0 0
+                  }
+                  device [
+                    RotationalMotor {
+                      name "motor_2"
+                      minPosition -1.13446
+                      maxPosition 1.13446
+                      maxTorque 100
+                    }
+                  ]
+                  endPoint DEF SEGMENT_2 Solid {
+                    translation -0.095 0 0
+                    children [
+                      USE SMALL_SEGMENT
+                      HingeJoint {
+                        jointParameters HingeJointParameters {
+                          axis 0 0 1
+                          anchor -0.095 0 0
+                        }
+                        device [
+                          RotationalMotor {
+                            name "motor_3"
+                            minPosition -1.13446
+                            maxPosition 1.13446
+                            maxTorque 100
+                          }
+                        ]
+                        endPoint DEF SEGMENT_3 Solid {
+                          translation -0.095 0 0
+                          children [
+                            USE SMALL_SEGMENT
+                            HingeJoint {
+                              jointParameters HingeJointParameters {
+                                axis 0 0 1
+                                anchor -0.108 0 0
+                                minStop -0.0001
+                                maxStop 0.0001
+                              }
+                              endPoint DEF SEGMENT_PELVIS Solid {
+                                translation -0.108 0 0
+                                children [
+                                  USE BIG_SEGMENT
+                                  DEF HINGE_JOINT_LEG_3 Hinge2Joint {
+                                    jointParameters HingeJointParameters {
+                                      axis 0 -1 0
+                                      anchor -0.02 0.032 0
+                                    }
+                                    jointParameters2 JointParameters {
+                                      minStop -1.4
+                                      maxStop 1.4
+                                    }
+                                    device [
+                                      RotationalMotor {
+                                        name "motor_leg_3"
+                                        maxVelocity 20
+                                        maxTorque 100
+                                      }
+                                    ]
+                                    device2 [
+                                      RotationalMotor {
+                                        name "motor_fold_3"
+                                        maxVelocity 3
+                                        maxTorque 0.5
+                                      }
+                                    ]
+                                    endPoint DEF SOLID_LEG_3 Solid {
+                                      translation -0.02 0.032 0
+                                      rotation -0.5773516025189619 0.5773476025217157 0.5773516025189619 -2.094405
+                                      children [
+                                        DEF GROUP_FEMUR_3 Group {
+                                          children [
+                                            DEF TRANSFORM_HIP_3 Pose {
+                                              translation -0.004 0 0
+                                              rotation 0 1 0 1.5708
+                                              children [
+                                                USE SHAPE_HIP
+                                              ]
+                                            }
+                                            DEF TRANSFORM_FEMUR_3 Pose {
+                                              translation -0.016 0 0
+                                              rotation 0 1 0 1.5708
+                                              children [
+                                                DEF FEMUR Shape {
+                                                  appearance USE LEG_COLOR
+                                                  geometry Capsule {
+                                                    height 0.016
+                                                    radius 0.00575
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                        DEF JOINT_TIBIA_3 Solid {
+                                          translation -0.024 0 0
+                                          rotation 0 0 1 1.0472
+                                          children [
+                                            DEF GROUP_TIBIA_3 Group {
+                                              children [
+                                                DEF TRANSFORM_TIBIA_3 Pose {
+                                                  translation -0.0225 0 0
+                                                  rotation 0 1 0 1.5708
+                                                  children [
+                                                    DEF TIBIA Shape {
+                                                      appearance USE LEG_COLOR
+                                                      geometry Capsule {
+                                                        height 0.042
+                                                        radius 0.00575
+                                                      }
+                                                    }
+                                                  ]
+                                                }
+                                                DEF TRANSFORM_FOOT_3 Pose {
+                                                  translation -0.045 -0.002 -0.0055
+                                                  rotation 0.7745961212986637 -0.44721407003194 0.44721407003194 -1.823478
+                                                  children [
+                                                    DEF FOOT Shape {
+                                                      appearance USE LEG_COLOR
+                                                      geometry Cylinder {
+                                                        height 0.0075
+                                                        radius 0.013
+                                                      }
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                          contactMaterial "leg"
+                                          immersionProperties [
+                                            USE IMMERSION_PROP_TIBIA
+                                          ]
+                                          boundingObject USE GROUP_TIBIA_3
+                                          physics Physics {
+                                            density -1
+                                            mass 0.0045704
+                                            centerOfMass [
+                                              0 0.03 0
+                                            ]
+                                            inertiaMatrix [
+                                              1.25007e-06 2.59057e-07 1.32103e-06
+                                              -1.64256e-07 2.19008e-08 2.73481e-08
+                                            ]
+                                          }
+                                        }
+                                      ]
+                                      name "leg 3"
+                                      contactMaterial "body"
+                                      immersionProperties [
+                                        USE IMMERSION_PROP_FEMUR
+                                      ]
+                                      boundingObject USE GROUP_FEMUR_3
+                                      physics Physics {
+                                        density -1
+                                        mass 0.00242371
+                                        centerOfMass [
+                                          0 0.012 0
+                                        ]
+                                        inertiaMatrix [
+                                          1.99961e-07 7.57828e-08 1.99961e-07
+                                          0 0 1.03066e-13
+                                        ]
+                                      }
+                                    }
+                                  }
+                                  DEF HINGE_JOINT_LEG_4 Hinge2Joint {
+                                    jointParameters HingeJointParameters {
+                                      axis 0 -1 0
+                                      anchor -0.02 -0.032 0
+                                    }
+                                    jointParameters2 JointParameters {
+                                      minStop -1.4
+                                      maxStop 1.4
+                                    }
+                                    device [
+                                      RotationalMotor {
+                                        name "motor_leg_4"
+                                        maxVelocity 20
+                                        maxTorque 100
+                                      }
+                                    ]
+                                    device2 [
+                                      RotationalMotor {
+                                        name "motor_fold_4"
+                                        maxVelocity 3
+                                        maxTorque 0.5
+                                      }
+                                    ]
+                                    endPoint DEF SOLID_LEG_4 Solid {
+                                      translation -0.02 -0.032 0
+                                      rotation 0.5773469358466554 -0.5773549358457664 0.5773489358464331 -2.094391
+                                      children [
+                                        DEF GROUP_FEMUR_4 Group {
+                                          children [
+                                            DEF TRANSFORM_HIP_4 Pose {
+                                              translation 0.004 0 0
+                                              rotation 0 1 0 1.5708
+                                              children [
+                                                USE SHAPE_HIP
+                                              ]
+                                            }
+                                            DEF TRANSFORM_FEMUR_4 Pose {
+                                              translation 0.016 0 0
+                                              rotation 0 1 0 1.5708
+                                              children [
+                                                DEF FEMUR Shape {
+                                                  appearance USE LEG_COLOR
+                                                  geometry Capsule {
+                                                    height 0.016
+                                                    radius 0.00575
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                        DEF JOINT_TIBIA_4 Solid {
+                                          translation 0.024 0 0
+                                          rotation 0 0 1 1.0472
+                                          children [
+                                            DEF GROUP_TIBIA_4 Group {
+                                              children [
+                                                DEF TRANSFORM_TIBIA_4 Pose {
+                                                  translation 0.0225 0 0
+                                                  rotation 0 1 0 1.5708
+                                                  children [
+                                                    DEF TIBIA Shape {
+                                                      appearance USE LEG_COLOR
+                                                      geometry Capsule {
+                                                        height 0.042
+                                                        radius 0.00575
+                                                      }
+                                                    }
+                                                  ]
+                                                }
+                                                DEF TRANSFORM_FOOT_4 Pose {
+                                                  translation 0.045 0.002 0.0055
+                                                  rotation 0.7745961212986637 -0.44721407003194 0.44721407003194 -1.823478
+                                                  children [
+                                                    DEF FOOT Shape {
+                                                      appearance USE LEG_COLOR
+                                                      geometry Cylinder {
+                                                        height 0.0075
+                                                        radius 0.013
+                                                      }
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                          contactMaterial "leg"
+                                          immersionProperties [
+                                            USE IMMERSION_PROP_TIBIA
+                                          ]
+                                          boundingObject USE GROUP_TIBIA_4
+                                          physics Physics {
+                                            density -1
+                                            mass 0.0045704
+                                            centerOfMass [
+                                              0 -0.03 0
+                                            ]
+                                            inertiaMatrix [
+                                              1.25007e-06 2.59057e-07 1.32103e-06
+                                              -1.64256e-07 2.19008e-08 2.73481e-08
+                                            ]
+                                          }
+                                        }
+                                      ]
+                                      name "leg 4"
+                                      contactMaterial "body"
+                                      immersionProperties [
+                                        USE IMMERSION_PROP_FEMUR
+                                      ]
+                                      boundingObject USE GROUP_FEMUR_4
+                                      physics Physics {
+                                        density -1
+                                        mass 0.00242371
+                                        centerOfMass [
+                                          0 -0.012 0
+                                        ]
+                                        inertiaMatrix [
+                                          1.99961e-07 7.57828e-08 1.99961e-07
+                                          0 0 1.03066e-13
+                                        ]
+                                      }
+                                    }
+                                  }
+                                  HingeJoint {
+                                    jointParameters HingeJointParameters {
+                                      axis 0 0 1
+                                      anchor -0.066 0 0
+                                    }
+                                    device [
+                                      RotationalMotor {
+                                        name "motor_4"
+                                        minPosition -1.13446
+                                        maxPosition 1.13446
+                                        maxTorque 100
+                                      }
+                                    ]
+                                    endPoint DEF SEGMENT_4 Solid {
+                                      translation -0.066 0 0
+                                      children [
+                                        USE SMALL_SEGMENT
+                                        HingeJoint {
+                                          jointParameters HingeJointParameters {
+                                            axis 0 0 1
+                                            anchor -0.095 0 0
+                                          }
+                                          device [
+                                            RotationalMotor {
+                                              name "motor_5"
+                                              minPosition -1.13446
+                                              maxPosition 1.13446
+                                              maxTorque 100
+                                            }
+                                          ]
+                                          endPoint DEF SEGMENT_5 Solid {
+                                            translation -0.095 0 0
+                                            children [
+                                              USE SMALL_SEGMENT
+                                              HingeJoint {
+                                                jointParameters HingeJointParameters {
+                                                  axis 0 0 1
+                                                  anchor -0.095 0 0
+                                                }
+                                                device [
+                                                  RotationalMotor {
+                                                    name "motor_6"
+                                                    minPosition -1.13446
+                                                    maxPosition 1.13446
+                                                    maxTorque 100
+                                                  }
+                                                ]
+                                                endPoint DEF SEGMENT_6 Solid {
+                                                  translation -0.095 0 0
+                                                  children [
+                                                    USE SMALL_SEGMENT
+                                                  ]
+                                                  contactMaterial "body"
+                                                  immersionProperties [
+                                                    DEF IMMERSION_PROP_SEGMENT ImmersionProperties {
+                                                      fluidName "fluid"
+                                                      referenceArea "xyz-projection"
+                                                      dragForceCoefficients 0 3.1 1.3
+                                                      viscousResistanceTorqueCoefficient 5
+                                                    }
+                                                  ]
+                                                  boundingObject USE SMALL_SEGMENT
+                                                  physics DEF SEGMENT_PHYSICS Physics {
+                                                    density -1
+                                                    mass 0.180281
+                                                    centerOfMass [
+                                                      -0.038 0 -0.014
+                                                    ]
+                                                    inertiaMatrix [
+                                                      0.000102659 0.000222864 0.000160531
+                                                      0 -2.70783e-05 0
+                                                    ]
+                                                  }
+                                                }
+                                              }
+                                            ]
+                                            contactMaterial "body"
+                                            immersionProperties [
+                                              USE IMMERSION_PROP_SEGMENT
+                                            ]
+                                            boundingObject USE SMALL_SEGMENT
+                                            physics USE SEGMENT_PHYSICS
+                                          }
+                                        }
+                                      ]
+                                      contactMaterial "body"
+                                      immersionProperties [
+                                        USE IMMERSION_PROP_SEGMENT
+                                      ]
+                                      boundingObject USE SMALL_SEGMENT
+                                      physics USE SEGMENT_PHYSICS
+                                    }
+                                  }
+                                ]
+                                contactMaterial "body"
+                                immersionProperties [
+                                  DEF IMMERSION_PROP_BIG_SEGMENT ImmersionProperties {
+                                    fluidName "fluid"
+                                    referenceArea "xyz-projection"
+                                    dragForceCoefficients 0.75 1.8 0.95
+                                    viscousResistanceTorqueCoefficient 5
+                                  }
+                                ]
+                                boundingObject USE BIG_SEGMENT
+                                physics DEF BIG_SEGMENT_PHYSICS Physics {
+                                  density -1
+                                  mass 0.279137
+                                  centerOfMass [
+                                    -0.0235 0 -0.014
+                                  ]
+                                  inertiaMatrix [
+                                    0.000210752 0.000269294 0.000224459
+                                    0 -4.75005e-05 0
+                                  ]
+                                }
+                              }
+                            }
+                          ]
+                          contactMaterial "body"
+                          immersionProperties [
+                            USE IMMERSION_PROP_SEGMENT
+                          ]
+                          boundingObject USE SMALL_SEGMENT
+                          physics USE SEGMENT_PHYSICS
+                        }
+                      }
+                    ]
+                    contactMaterial "body"
+                    immersionProperties [
+                      USE IMMERSION_PROP_SEGMENT
+                    ]
+                    boundingObject USE SMALL_SEGMENT
+                    physics USE SEGMENT_PHYSICS
+                  }
+                }
+              ]
+              contactMaterial "body"
+              immersionProperties [
+                USE IMMERSION_PROP_SEGMENT
+              ]
+              boundingObject USE SMALL_SEGMENT
+              physics USE SEGMENT_PHYSICS
+            }
+          }
+        ]
+        contactMaterial "body"
+        immersionProperties [
+          USE IMMERSION_PROP_BIG_SEGMENT
+        ]
+        boundingObject USE BIG_SEGMENT
+        physics USE BIG_SEGMENT_PHYSICS
+      }
+    }
+  ]
+  name "Salamander"
+  contactMaterial "body"
+  immersionProperties [
+    DEF IMMERSION_PROP_HEAD ImmersionProperties {
+      fluidName "fluid"
+      referenceArea "xyz-projection"
+      dragForceCoefficients 1 2 1
+      viscousResistanceTorqueCoefficient 5
+    }
+  ]
+  boundingObject USE SMALL_SEGMENT
+  physics USE SEGMENT_PHYSICS
+  controller "salamandra_v170"
+  supervisor TRUE
+  linearVelocity -0.32414203049809 0.36932665995854164 0.048927338689451996
+  angularVelocity 0.03708768828980423 -0.21741981752021883 3.497313618308116
+}
+DEF FLOOR Solid {
+  children [
+    DEF GND Group {
+      children [
+        Pose {
+          translation 0 4.4288 -0.25
+          children [
+            Shape {
+              appearance DEF GROUND_APPEARANCE PBRAppearance {
+                baseColorMap ImageTexture {
+                  url [
+                    "https://raw.githubusercontent.com/cyberbotics/webots/R2027a/projects/default/worlds/textures/texture_grid.png"
+                  ]
+                }
+                roughness 1
+                metalness 0
+              }
+              geometry Box {
+                size 8 3.14249 0.001
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 -0.02 -0.149
+          rotation -1 0 0 0.1396
+          children [
+            Shape {
+              appearance USE GROUND_APPEARANCE
+              geometry Box {
+                size 8 5.73686 0.001
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 -4.4288 0.25
+          children [
+            Shape {
+              appearance USE GROUND_APPEARANCE
+              geometry Box {
+                size 8 3.14249 0.001
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+  name "ground"
+  contactMaterial "floor"
+  boundingObject USE GND
+  locked TRUE
+}
+DEF SMALL_ISLAND Solid {
+  translation 1.5 1.5 0
+  rotation 0 0 1 0.7854
+  children [
+    DEF SMALL_ISLAND_SHAPE Shape {
+      appearance PBRAppearance {
+        baseColor 0.6 1 0.6
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 0.8 0.8 0.8
+      }
+    }
+  ]
+  name "small island"
+  boundingObject USE SMALL_ISLAND_SHAPE
+  locked TRUE
+}
+DEF AQUARIUM Solid {
+  translation 0 0 0.1
+  children [
+    DEF SIDES_GROUP Group {
+      children [
+        Pose {
+          translation -4 0 0
+          children [
+            DEF GLASS_SHAPE1 Shape {
+              appearance DEF GLASS_APPEARANCE PBRAppearance {
+                baseColor 1 0.6 0.6
+                roughness 1
+                metalness 0
+              }
+              geometry Box {
+                size 0.02 12 0.7
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 4 0 0
+          children [
+            USE GLASS_SHAPE1
+          ]
+        }
+        Pose {
+          translation 0 6 0
+          rotation 0 0 1 1.5708
+          children [
+            DEF GLASS_SHAPE2 Shape {
+              appearance USE GLASS_APPEARANCE
+              geometry Box {
+                size 0.02 8 0.7
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 -6 0
+          rotation 0 0 1 1.5708
+          children [
+            USE GLASS_SHAPE2
+          ]
+        }
+      ]
+    }
+  ]
+  name "aquarium"
+  boundingObject USE SIDES_GROUP
+  locked TRUE
+}
+DEF WATER Fluid {
+  translation 0 0 -0.25
+  children [
+    DEF WATER_BOX Shape {
+      appearance PBRAppearance {
+        baseColor 0.7254901960784313 0.8705882352941177 1
+        transparency 0.7
+        roughness 0.2
+        metalness 0
+      }
+      geometry Box {
+        size 8 12 0.25
+      }
+    }
+  ]
+  boundingObject USE WATER_BOX
+  locked TRUE
+}
